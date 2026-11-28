@@ -1,6 +1,6 @@
-# CPE 342 | Machine Learning — Karena Player Intelligence System (Team ML022 — Notebook Edition)
+# CPE 342 | Machine Learning — Karena Player Intelligence System (Team ML022)
 
-Alternative notebook-centric source code repository for **Team ML022** in the **CPE 342 Player Intelligence System** Kaggle competition (**Final Score: `0.83045`, Rank `#16`** via `cand_t4p8_7m_la10.csv`).
+Official source code repository for **Team ML022** in the **CPE 342 Player Intelligence System** Kaggle competition (**Final Score: `0.83045`, Rank `#16`** via `cand_t4p8_7m_la10.csv`).
 
 ## Team Members (ML022)
 
@@ -15,7 +15,7 @@ Alternative notebook-centric source code repository for **Team ML022** in the **
 ## Repository Structure
 
 ```text
-karena-player-intelligence-ml022-ipynb/
+CPE342-KAGGLE-ML022/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
