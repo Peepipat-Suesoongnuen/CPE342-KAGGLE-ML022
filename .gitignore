@@ -1,0 +1,29 @@
+# Competition Data & Large Artifacts
+data/
+cpe342-kaggle-main/
+models/
+predictions/
+experiments/
+submissions/
+*.csv
+*.npy
+*.npz
+*.pt
+*.pth
+*.bin
+*.jpg
+*.jpeg
+*.png
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
