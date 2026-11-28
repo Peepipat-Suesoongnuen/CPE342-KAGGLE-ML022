@@ -1,41 +1,68 @@
 """Central path configuration for the CPE342 Player Intelligence project.
 
-Data comes from the Kaggle download (cpe342-kaggle-main) — folders are
-named 01..05 (not task1..task5 as shown on the competition webpage).
+Supports both Kaggle folder conventions:
+- 01_binary_classification .. 05_anomaly_detection (cpe342-kaggle-main)
+- task1 .. task5 (as shown in CPE342_Project_Instruction.pdf)
+Set CPE342_DATA_DIR to point to any custom dataset location.
 """
+import os
 from pathlib import Path
 
-# Repo root (project/)
 ROOT = Path(__file__).resolve().parents[1]
 
-# Kaggle-downloaded data
-DATA_DIR = ROOT / "cpe342-kaggle-main"
+
+def _resolve_data_dir() -> Path:
+    env = os.environ.get("CPE342_DATA_DIR")
+    if env:
+        return Path(env).expanduser().resolve()
+    for cand in (
+        ROOT / "data",
+        ROOT / "cpe342-kaggle-main",
+        ROOT.parent / "project" / "cpe342-kaggle-main",
+        ROOT.parent / "cpe342-kaggle-main",
+        ROOT.parent / "data",
+        ROOT,
+    ):
+        if (cand / "01_binary_classification").is_dir() or (cand / "task1").is_dir():
+            return cand
+    return ROOT / "data"
+
+
+DATA_DIR = _resolve_data_dir()
+
+
+def _resolve_task_dir(num: int, long_name: str) -> Path:
+    for name in (long_name, f"task{num}"):
+        p = DATA_DIR / name
+        if p.is_dir():
+            return p
+    return DATA_DIR / long_name
+
 
 TASK_DIRS = {
-    1: DATA_DIR / "01_binary_classification",
-    2: DATA_DIR / "02_multiclass_classification",
-    3: DATA_DIR / "03_regression",
-    4: DATA_DIR / "04_image_classification",
-    5: DATA_DIR / "05_anomaly_detection",
+    1: _resolve_task_dir(1, "01_binary_classification"),
+    2: _resolve_task_dir(2, "02_multiclass_classification"),
+    3: _resolve_task_dir(3, "03_regression"),
+    4: _resolve_task_dir(4, "04_image_classification"),
+    5: _resolve_task_dir(5, "05_anomaly_detection"),
 }
 
 SAMPLE_SUBMISSION = DATA_DIR / "sample_submission.csv"
 
-# Local outputs
 SUBMISSIONS_DIR = ROOT / "submissions"
 MODELS_DIR = ROOT / "models"
 PREDICTIONS_DIR = ROOT / "predictions"
 
-# Task 4 images (NOT on Kaggle — downloaded from Google Drive per
-# 04_image_classification/README.md, unzip keeps a nested folder).
-# train.csv/test.csv map images via the `file_name` column.
+_T4_NESTED = TASK_DIRS[4] / "task4_image_classification"
+_T4_BASE = _T4_NESTED if _T4_NESTED.is_dir() else TASK_DIRS[4]
+
 IMAGE_DIRS = {
-    "train": TASK_DIRS[4] / "task4_image_classification" / "train",
-    "test": TASK_DIRS[4] / "task4_image_classification" / "test",
+    "train": _T4_BASE / "train",
+    "test": _T4_BASE / "test",
 }
 IMAGE_CSV = {
-    "train": TASK_DIRS[4] / "task4_image_classification" / "train.csv",
-    "test": TASK_DIRS[4] / "task4_image_classification" / "test.csv",
+    "train": _T4_BASE / "train.csv",
+    "test": _T4_BASE / "test.csv",
 }
 
 
